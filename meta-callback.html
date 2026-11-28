@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>FolderFlow · Returning to the app</title>
+  <style>
+    body { margin: 0; font: 16px/1.6 "Segoe UI", system-ui, sans-serif; background: #0e0f11; color: #e8e9eb; }
+    main { max-width: 560px; margin: 80px auto; padding: 0 20px; }
+    .muted { color: #9a9fa7; }
+  </style>
+</head>
+<body>
+<main>
+  <h2 id="title">Returning to FolderFlow…</h2>
+  <p id="msg" class="muted">If nothing happens, make sure FolderFlow is open on this computer and try connecting again.</p>
+</main>
+<script>
+  // Relay for Meta sign-in. Meta only redirects to a registered HTTPS address, but FolderFlow
+  // listens on this computer (127.0.0.1) on a random port. FolderFlow puts that port at the
+  // start of `state` ("<port>.<random>"); this page forwards the one-time code there.
+  // Nothing is stored or sent anywhere else, and it only ever forwards to 127.0.0.1.
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    var state = params.get('state') || '';
+    var port = Number(state.split('.')[0]);
+    if (!Number.isInteger(port) || port < 1024 || port > 65535) {
+      document.getElementById('title').textContent = 'This link did not come from FolderFlow';
+      document.getElementById('msg').textContent = 'Start the connection again from FolderFlow → Accounts.';
+      return;
+    }
+    var forward = new URLSearchParams();
+    ['code', 'state', 'error', 'error_reason', 'error_description'].forEach(function (k) {
+      var v = params.get(k);
+      if (v !== null) forward.set(k, v);
+    });
+    // Remove the code from this page's address and history before leaving.
+    history.replaceState(null, '', window.location.pathname);
+    window.location.replace('http://127.0.0.1:' + port + '/meta?' + forward.toString());
+  })();
+</script>
+</body>
+</html>

@@ -25,7 +25,7 @@
 <main>
   <nav><a href="./">← FolderFlow</a></nav>
   <h1>Privacy Policy</h1>
-  <p class="muted">Effective 28 November 2026</p>
+  <p class="muted">Effective 28 November 2026 · updated 28 November 2026 (Instagram)</p>
 
   <p>FolderFlow is a desktop application that runs on your own Windows computer. It publishes videos from folders
   you choose to social media accounts you connect, using the platforms' official APIs. This policy explains what
@@ -49,9 +49,21 @@
   <p>FolderFlow does not read your email, contacts, comments, analytics or any other Google data, and it cannot delete
   your videos or change your channel settings.</p>
 
+  <h2>Meta / Instagram data FolderFlow accesses</h2>
+  <p>When you connect Instagram, you sign in on Facebook's own page (Facebook Login for Business) and grant these permissions:</p>
+  <ul>
+    <li><code>instagram_content_publish</code>: to publish the Reels you have queued, with the caption you configured.</li>
+    <li><code>instagram_basic</code>: to identify your Instagram professional account (ID and username) and check whether a Reel was already published, so it is never posted twice.</li>
+    <li><code>pages_show_list</code> and <code>pages_read_engagement</code>: to find the Facebook Page linked to your Instagram account, which Meta requires for publishing.</li>
+  </ul>
+  <p>FolderFlow stores the linked Page's ID and name, your Instagram account ID and username, and the Page access token Meta issues.
+  It does not read your messages, comments, followers, insights or any other Facebook or Instagram data. Your use of Instagram remains subject to the
+  <a href="https://help.instagram.com/581066165581870">Instagram Terms of Use</a> and the <a href="https://www.facebook.com/privacy/policy">Meta Privacy Policy</a>;
+  FolderFlow complies with the <a href="https://developers.facebook.com/terms">Meta Platform Terms</a>.</p>
+
   <h2>How data is stored</h2>
   <ul>
-    <li>Sign-in tokens issued by Google are stored on your computer only, <strong>encrypted</strong>, with the encryption key kept in Windows Credential Manager.</li>
+    <li>Sign-in tokens issued by Google and Meta are stored on your computer only, <strong>encrypted</strong>, with the encryption key kept in Windows Credential Manager.</li>
     <li>FolderFlow keeps a local database of your folders, video file details, publishing schedules, queue status and publishing history (including
       the IDs of posts it created). This database stays on your computer.</li>
     <li>Your videos are read from your folders and sent only to the platforms you assigned them to. FolderFlow never modifies or deletes your files.</li>
@@ -68,10 +80,12 @@
   <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>, and Google's handling of your data is described in the
   <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
 
-  <h2>Removing access and deleting data</h2>
+  <h2 id="data-deletion">Removing access and deleting data</h2>
   <ul>
     <li>Remove an account in FolderFlow (<em>Accounts → remove</em>). This revokes FolderFlow's token at Google and deletes the stored token.</li>
-    <li>You can also revoke access at any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
+    <li>You can also revoke access at any time: Google at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>;
+      Facebook/Instagram in Facebook <em>Settings &amp; privacy → Settings → Business integrations</em> (remove FolderFlow).</li>
+    <li>FolderFlow keeps no copy of your data anywhere except your own computer, so removing the account in FolderFlow (or deleting the folder below) deletes everything FolderFlow holds about you.</li>
     <li>To delete all local FolderFlow data, uninstall the app and delete the folder <code>%APPDATA%\FolderFlow</code>.</li>
   </ul>
 

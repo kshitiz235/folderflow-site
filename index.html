@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FolderFlow</title>
+  <style>
+    :root { --bg: #ffffff; --text: #1d1f22; --muted: #5d636b; --accent: #b4672a; --border: #e3e5e8; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #0e0f11; --text: #e8e9eb; --muted: #9a9fa7; --accent: #e9a45b; --border: #26292e; }
+    }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 "Segoe UI", system-ui, -apple-system, sans-serif; }
+    main { max-width: 760px; margin: 0 auto; padding: 64px 20px 80px; }
+    h1 { font-size: 36px; margin: 0 0 6px; }
+    .lead { font-size: 19px; color: var(--muted); margin: 0 0 28px; }
+    h2 { font-size: 19px; margin: 32px 0 8px; }
+    a { color: var(--accent); }
+    ul { padding-left: 22px; }
+    footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>FolderFlow</h1>
+  <p class="lead">A desktop app that automatically publishes finished videos from your folders to your social media accounts, on your schedule.</p>
+
+  <h2>What it does</h2>
+  <ul>
+    <li>Watches folders on your computer and detects new videos automatically.</li>
+    <li>Keeps a separate publishing queue and schedule for every connected account (for example two YouTube channels).</li>
+    <li>Publishes through official platform APIs only. You sign in on the platform's own page; FolderFlow never sees your password.</li>
+    <li>Recovers safely from crashes and network problems without publishing the same video twice.</li>
+  </ul>
+
+  <h2>Your data</h2>
+  <p>FolderFlow runs entirely on your own computer and has no servers. It does not sell or share your data.
+  Read the full <a href="privacy.html">Privacy Policy</a>.</p>
+
+  <footer>
+    FolderFlow · <a href="privacy.html">Privacy Policy</a> ·
+    <a href="https://github.com/kshitiz235/folderflow-site/issues">Contact</a>
+  </footer>
+</main>
+</body>
+</html>
